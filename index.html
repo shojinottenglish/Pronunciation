@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英語発音マスター</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        /* スクロールバーを少しスマートに */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+    </style>
+</head>
+<body class="bg-slate-50 h-[100dvh] flex flex-col overflow-hidden">
+    <div class="w-full max-w-5xl mx-auto p-4 sm:p-6 flex flex-col h-full">
+        
+        <!-- ヘッダー (固定幅) -->
+        <header class="mb-4 text-center shrink-0">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-2">英語発音マスター</h1>
+            <p class="text-slate-500 text-sm md:text-base hidden sm:block">英語の「長短」と「音声変化」を理解し、ネイティブの発音に近づくための実践ガイド</p>
+        </header>
+        
+        <!-- タブナビゲーションエリア (固定幅) -->
+        <div class="mb-4 border-b border-slate-200 overflow-x-auto shrink-0">
+            <nav id="tabs" class="-mb-px flex space-x-2 sm:space-x-6 min-w-max" aria-label="Tabs"></nav>
+        </div>
+
+        <!-- コンテンツ表示エリア (可変幅・残り領域を占有) -->
+        <main id="content-area" class="flex-1 flex flex-col min-h-0"></main>
+    </div>
+
+    <script>
+        const appData = {
+            rhythm: {
+                title: "1. リズム・拍・音節の原則",
+                desc: "英語は重要な音を<b>「長く・ゆっくり」</b>、それ以外を<b>「短く・速く」</b>発音する「長短リズム」です。すべてを等間隔で読む日本語とは決定的に異なります。",
+                items: [
+                    { en: "strike", ipa: "/straɪk/", jp: "ストライク", jpHint: "日本語: 5拍 / 英語: 1拍(1音節)", desc: "「一母音一拍」の原則です。日本語では「ス・ト・ラ・イ・ク」と5拍になりますが、英語では母音(二重母音のaɪ)が1つだけなので、子音が前後にいくつ重なっても一息で「1拍」として発音されます。" },
+                    { en: "strength", ipa: "/streŋθ/", jp: "ストレングス", jpHint: "日本語: 6拍 / 英語: 1拍(1音節)", desc: "アルファベット8文字で子音が連続しますが、母音は真ん中の 'e' 1つのみです。そのため途中で息を区切らず、最初から最後まで一気に「1拍」として処理されます。" },
+                    { en: "strong", ipa: "/strɔːŋ/", jp: "ストロング", jpHint: "日本語: 5拍 / 英語: 1拍(1音節)", desc: "母音は真ん中の1つだけです。日本語では「ス・ト・ロ・ン・グ」と5拍に分けて読みますが、英語では前の子音群(str)と後ろの子音(ng)を母音と一体化させ、一息で「1拍」として発音します。" },
+                    { en: "school", ipa: "/skuːl/", jp: "スクール", jpHint: "日本語: 4拍 / 英語: 1拍(1音節)", desc: "母音は 'oo' の部分1つ（長母音）のみです。日本語のように「ス・クー・ル」と分けず、最初の子音(sk)から最後の子音(l)まで一切息を区切らずに一気に「1拍」で発音します。" },
+                    { en: "Chicago", ipa: "/ʃɪˈkɑːɡoʊ/", jp: "シカゴ", jpHint: "日本語: 3拍(等間隔) / 英語: 長短リズム", desc: "日本語は「シ・カ・ゴ」と全て同じ長さですが、英語は真ん中の 'ca' が最も「長く」発音され、前後の音は「短く」添えられます。" },
+                    { en: "Africa", ipa: "/ˈæfrɪkə/", jp: "アフリカ", jpHint: "日本語: 4拍(等間隔) / 英語: 長短リズム", desc: "最初の 'A' が「長く」発音され、残りの 'frica' はひとまとめにして一瞬で「短く」処理されます。" },
+                    { en: "interesting", ipa: "/ˈɪntrəstɪŋ/", jp: "インタレスティング", jpHint: "日本語: 8拍(等間隔) / 英語: 長短リズム", desc: "最初の 'in' が長く発音され、残りの部分は短く速く駆け抜けます。速く発音する過程で 'e' の音が脱落します。" },
+                    { en: "international", ipa: "/ˌɪntərˈnæʃənəl/", jp: "インターナショナル", jpHint: "日本語: 8拍(等間隔) / 英語: 長短リズム", desc: "'na' が最も長く、'in' が次に長く発音されます。日本語のように全8文字を同じ長さで平坦に読みません。" },
+                    { en: "McDonald's", ipa: "/məkˈdɑːnəldz/", jp: "マクドナルド", jpHint: "日本語: 6拍(等間隔) / 英語: 長短リズム", desc: "「ド」の部分(Don)が最も長く発音され、前後の音は短く圧縮されます。日本語のようにはっきり6文字で発音しません。" },
+                    { en: "family", ipa: "/ˈfæmli/", jp: "ファミリー", jpHint: "日本語: 4拍(等間隔) / 英語: 長短リズム", desc: "最初の'fa'が長く発音され、真ん中の'i'の音は短く脱落し、「ファムリ」のように短い2拍の波になります。" },
+                    { en: "comfortable", ipa: "/ˈkʌmftərbəl/", jp: "コンフォータブル", jpHint: "日本語: 7拍(等間隔) / 英語: 長短リズム", desc: "最初の'com'が長く、残りは一瞬で駆け抜けます。長短の極端な差が英語らしいリズムを生みます。" },
+                    { en: "communication", ipa: "/kəˌmjuːnɪˈkeɪʃən/", jp: "コミュニケーション", jpHint: "日本語: 8拍(等間隔) / 英語: 長短リズム", desc: "'ca'が最も長く発音されます。全体を等間隔で読むのではなく、波の頂点(ca)に向かって勢いをつける感覚です。" }
+                ]
+            },
+            linking: {
+                title: "2. 音のつながり (Linking)",
+                desc: "前の単語の最後の音と、次の単語の最初の音が滑らかにつながる現象です。言葉を止めずにスムーズに駆け抜けるために起こります。",
+                items: [
+                    { en: "check it out", ipa: "/tʃek ɪt aʊt/", jp: "チェキダウト", jpHint: "子音＋母音の連結", desc: "短く速く発音される中で、checkの'k'とitの'i'、itの't'とoutの'o'が連結し、「チェッキラウッ」のように聞こえます。" },
+                    { en: "an apple", ipa: "/ən ˈæpl/", jp: "アナップル", jpHint: "子音＋母音の連結", desc: "anの'n'とappleの'a'が繋がり、「アナポー」のように発音されます。" },
+                    { en: "go out", ipa: "/ɡoʊ aʊt/", jp: "ゴゥワウト", jpHint: "母音＋母音 (/w/挿入)", desc: "口をすぼめる母音の後に母音が来ると、滑らかに速く繋ぐために軽い/w/の音が挟まります。" },
+                    { en: "see it", ipa: "/siː ɪt/", jp: "シーイット", jpHint: "母音＋母音 (/j/挿入)", desc: "口を横に引く母音の後に母音が来ると、軽い/j/(ヤ行)の音が介在します。" },
+                    { en: "far away", ipa: "/fɑːr əˈweɪ/", jp: "ファーラウェイ", jpHint: "子音＋母音の連結", desc: "farの終わりの'r'の音と、awayの始まりの'a'の音が繋がり、「ラ」のように聞こえます。" },
+                    { en: "hold on", ipa: "/hoʊld ɑːn/", jp: "ホールダウン", jpHint: "子音＋母音の連結", desc: "holdの'd'とonの'o'が連結し、「ドン」や「ダウン」のように滑らかに発音されます。" },
+                    { en: "thank you", ipa: "/θæŋk juː/", jp: "サンキュー", jpHint: "子音＋半母音の連結", desc: "thankの'k'とyouの'y'が連結して「キュー」と一体化します。" },
+                    { en: "come in", ipa: "/kʌm ɪn/", jp: "カミン", jpHint: "子音＋母音の連結", desc: "comeの最後の音'm'と、inの'i'が繋がり、「カミン」と一つの単語のように発音されます。" },
+                    { en: "when I", ipa: "/wen aɪ/", jp: "ウェナイ", jpHint: "子音＋母音の連結", desc: "whenの最後の音'n'と、Iの'a'が滑らかに繋がり、「ウェナイ」と一つの単語のように発音されます。" },
+                    { en: "when he", ipa: "/wen i/", jp: "ウェニー", jpHint: "弱形(/h/脱落)＋連結", desc: "代名詞heは弱く読まれると最初の'h'の音が脱落します。その結果、whenの'n'と残った'i'が直接繋がり「ウェニー」になります。" },
+                    { en: "that I", ipa: "/ðæt aɪ/", jp: "ザライ", jpHint: "フラッピング＋連結", desc: "thatの't'が前後の母音に挟まれることで弾き音（ラ行に近い音）に変化し、後ろの'I'と繋がって「ザライ」や「ダライ」のように聞こえます。" },
+                    { en: "that he", ipa: "/ðæt i/", jp: "ザリー", jpHint: "弱形(/h/脱落)＋フラッピング", desc: "heの'h'が脱落することで、thatの't'が母音に挟まれた状態になりラ行化。「ザリー」や「ダリー」と滑らかに連結します。" },
+                    { en: "and I", ipa: "/ən aɪ/", jp: "アナイ", jpHint: "/d/の脱落＋連結", desc: "会話の中のandは弱く読まれ、最後の'd'がよく脱落します（an）。その残った'n'と次の'I'が繋がり、「アナイ」や「エナイ」のように聞こえます。" },
+                    { en: "and he", ipa: "/ən i/", jp: "アニー", jpHint: "/d/・/h/の脱落＋連結", desc: "andの'd'が脱落し、さらにheの'h'も脱落します。結果として残った'n'と'i'が直接連結し、「アニー」のように滑らかに発音されます。" }
+                ]
+            },
+            assimilation: {
+                title: "3. 音の同化 (Assimilation)",
+                desc: "隣り合う音が影響し合い、発音しやすいように<b>「口の形や舌の位置（調音位置）」が近い別の音に変化する</b>現象です。「want to」が「wanna」になるなど、舌や唇の移動距離（無駄な動き）を節約するために起こります。",
+                items: [
+                    { en: "want to", ipa: "/ˈwɑːnə/", jp: "ウォナ", jpHint: "nt + t → n (同化)", desc: "「ウォント・トゥ」の 't' の舌の位置と 'n' の位置が同じ歯茎であるため、面倒な 't' が飲み込まれて 'n' に完全に同化し「wanna（ウォナ）」になります。" },
+                    { en: "going to", ipa: "/ˈɡɔːnə/", jp: "ゴナ", jpHint: "ng + t → n (同化)", desc: "速く発音される際、舌の動きを最小限にするため、後ろの 't' が手前の鼻音に引きずられて同化し「gonna（ゴナ）」に変化します。" },
+                    { en: "give me", ipa: "/ˈɡɪmi/", jp: "ギミ", jpHint: "v + m → m (同化)", desc: "下唇を噛む 'v' と、唇を閉じる 'm' は口の動きが近いため、発音の面倒な 'v' が後ろの 'm' に吸収されて「gimme（ギミ）」になります。" },
+                    { en: "have to", ipa: "/ˈhæf tə/", jp: "ハフトゥ", jpHint: "v → f (無声化の同化)", desc: "次の 't' が無声音（息だけの音）であるため、発音の準備を先回りした結果、手前の有声音 'v' も無声音の 'f' に引っ張られて同化します。" },
+                    { en: "ten boys", ipa: "/tem bɔɪz/", jp: "テムボーイズ", jpHint: "n → m (両唇音への同化)", desc: "次の 'b' を発音するためには唇を閉じる必要があります。そのため、手前の 'n' を発音する時点で既に唇が閉じられ 'm' の音になります。" },
+                    { en: "good boy", ipa: "/ɡʊb bɔɪ/", jp: "グッボーイ", jpHint: "d → b (両唇音への同化)", desc: "ten boysと同様に、次の 'b'（唇を閉じる音）の準備を先にするため、舌を使う 'd' が、唇を閉じる 'b' の口の形に同化します。" },
+                    { en: "meet you", ipa: "/miːtʃu/", jp: "ミーチュー", jpHint: "t + y → /tʃ/ (口蓋化)", desc: "舌を歯茎につける 't' と、舌を上あごに近づける 'y' の音が混ざり合い、その中間の位置で発音される「チュ」の音に同化します。" },
+                    { en: "did you", ipa: "/dɪdʒu/", jp: "ディジュ", jpHint: "d + y → /dʒ/ (口蓋化)", desc: "meet youと同様に、'd' と 'y' の口の形が混ざり合い、中間の位置である「ジュ」に発音位置が同化します。" }
+                ]
+            },
+            elision: {
+                title: "4. 音の脱落・省略 (Elision)",
+                desc: "本来発音されるはずの音が発音されなくなる現象です。短い時間内に音を詰め込むため、発音しにくい部分が省略されます。",
+                items: [
+                    { en: "last night", ipa: "/læst naɪt/", jp: "ラスナイト", jpHint: "/t/ の脱落", desc: "子音に挟まれた't'は発音する余裕がないため、「ラス・ナイッ」のように息が止まり省略されます。" },
+                    { en: "tell him", ipa: "/tel hɪm/", jp: "テリム", jpHint: "語頭 /h/ の脱落", desc: "代名詞の'h'は重要でないため短く読まれ、よく脱落して直前の音とくっつきます（テリム）。" },
+                    { en: "camera", ipa: "/ˈkæmərə/", jp: "カメラ", jpHint: "無強勢母音の脱落", desc: "真ん中の'e'が脱落し、「キャムラ」のように短い2音節で読まれることが多いです。" },
+                    { en: "chocolate", ipa: "/ˈtʃɔːkələt/", jp: "チョコレート", jpHint: "無強勢母音の脱落", desc: "真ん中の'o'が脱落し、「チョクレット」のように短い2音節になります。" },
+                    { en: "next door", ipa: "/neks dɔːr/", jp: "ネクスドア", jpHint: "/t/ の脱落", desc: "子音に挟まれた't'が発音されず、「ネクスト・ドア」ではなく「ネクス・ドア」と滑らかに発音されます。" },
+                    { en: "exactly", ipa: "/ɪɡˈzækli/", jp: "イグザクリー", jpHint: "/t/ の脱落", desc: "子音群（cとlに挟まれたt）の中で't'が省略され、「イグザクトリー」ではなく「イグザクリー」と発音されます。" },
+                    { en: "every", ipa: "/ˈevri/", jp: "エヴリー", jpHint: "無強勢母音の脱落", desc: "真ん中の'e'が発音されず、3音節（エ・ヴ・リ）から2音節（エヴ・リ）に圧縮されます。" },
+                    { en: "grandma", ipa: "/ˈɡrænmɑː/", jp: "グランマ", jpHint: "/d/ の脱落", desc: "'d'が子音に挟まれて完全に脱落し、「グランドマ」ではなく「グランマ」と発音されます。" }
+                ]
+            },
+            allophones: {
+                title: "5. 特殊な子音の変形 (Allophones)",
+                desc: "同じアルファベットでも、置かれる場所によって音が変化することがあります。滑らかで省エネな発音を追求した結果起こる現象です。",
+                items: [
+                    { en: "milk", ipa: "/mɪlk/", jp: "ミルク", jpHint: "ダークL", desc: "語末や子音の前のLは、舌先を歯茎につけず「オ」や「ウ」のようにこもって響く音（ミウク）になります。" },
+                    { en: "water", ipa: "/ˈwɔːtər/", jp: "ウォーター", jpHint: "フラッピング", desc: "母音に挟まれた't'が、舌を弾いて滑らかに発音されるため日本語のラ行に近い音（ウォラー）に変化します。" },
+                    { en: "button", ipa: "/ˈbʌtn/", jp: "ボタン", jpHint: "声門閉鎖音", desc: "'t'の後ろに'n'が来るとき、舌を使わず喉の奥を一瞬閉じて息を止める音（バッ・ン）になります。" },
+                    { en: "stop", ipa: "/stɑːp/", jp: "ストップ", jpHint: "無気音", desc: "'s'の後ろに来る'p, t, k'は息の無駄遣いを防ぐため、日本語の濁音に近い詰まった音（ストップ）になります。" },
+                    { en: "apple", ipa: "/ˈæpl/", jp: "アポー", jpHint: "ダークL", desc: "語末のLは舌先をしっかり弾かず、喉の奥を響かせるため「ル」ではなく「オー」に近い音になります。" },
+                    { en: "party", ipa: "/ˈpɑːrti/", jp: "パーリー", jpHint: "フラッピング", desc: "'r'と母音に挟まれた't'もフラッピングを起こし、「パーティー」ではなく「パーリー」のように変化します。" },
+                    { en: "cat", ipa: "/kæt/", jp: "キャッ", jpHint: "無開放閉鎖音 (寸止め)", desc: "語末の破裂音('t', 'p', 'k')は息を破裂させず、直前で息をピタッと止める「キャッ」という寸止めの音になります。" },
+                    { en: "mountain", ipa: "/ˈmaʊntn/", jp: "マウンン", jpHint: "声門閉鎖音", desc: "buttonと同じく、't'の後に'n'が来ると喉の奥で息を遮断する詰まったような「ン・ン」という響きになります。" },
+                    { en: "back", ipa: "/bæk/", jp: "バック", jpHint: "母音の短縮 (無声音の前)", desc: "語末が 'k' (無声音) の場合、直前の母音(a)が短くスパッと切られます。ネイティブは最後の音が聞こえなくても、母音の「短さ」で back だと判断します。" },
+                    { en: "bag", ipa: "/bæɡ/", jp: "バッグ", jpHint: "母音の延長 (有声音の前)", desc: "語末が 'g' (有声音) の場合、直前の母音(a)が少し長めに発音されます。ネイティブは語末の音が寸止めされて聞こえなくても、母音の「長さ」で bag と聞き分けています。" }
+                ]
+            }
+        };
+
+        const Icons = {
+            playEn: `<svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 10a5.984 5.984 0 01-1.757 4.243 1 1 0 01-1.415-1.415A3.984 3.984 0 0013 10a3.983 3.983 0 00-1.172-2.828 1 1 0 010-1.415z" clip-rule="evenodd"></path></svg>`,
+            playJp: `<svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>`
+        };
+
+        let currentTabId = 'rhythm';
+        let currentItemIndex = 0;
+
+        function playSpeech(text, lang) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = lang;
+                utterance.rate = lang === 'ja-JP' ? 0.8 : 1.0;
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("お使いのブラウザは音声合成に対応していません。");
+            }
+        }
+
+        function renderTabs() {
+            const tabsContainer = document.getElementById('tabs');
+            tabsContainer.innerHTML = '';
+            
+            const tabsList = [
+                { id: 'rhythm', label: '1. 長短・拍' },
+                { id: 'linking', label: '2. 音のつながり' },
+                { id: 'assimilation', label: '3. 音の同化' },
+                { id: 'elision', label: '4. 音の脱落' },
+                { id: 'allophones', label: '5. 特殊な子音' }
+            ];
+
+            tabsList.forEach(tab => {
+                const btn = document.createElement('button');
+                const isActive = currentTabId === tab.id;
+                btn.className = `whitespace-nowrap py-3 px-3 sm:px-5 border-b-2 font-medium text-sm transition-colors ${
+                    isActive 
+                    ? 'border-indigo-500 text-indigo-600' 
+                    : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300'
+                }`;
+                btn.textContent = tab.label;
+                btn.onclick = () => {
+                    if (currentTabId !== tab.id) {
+                        currentTabId = tab.id;
+                        currentItemIndex = 0; // タブが切り替わったら最初のアイテムに戻す
+                        renderTabs();
+                        renderContent();
+                    }
+                };
+                tabsContainer.appendChild(btn);
+            });
+        }
+
+        function renderContent() {
+            const data = appData[currentTabId];
+            const contentContainer = document.getElementById('content-area');
+            
+            // レイアウトの土台を一括で流し込む
+            contentContainer.innerHTML = `
+                <!-- セクション説明文 -->
+                <div class="shrink-0 bg-white rounded-xl shadow-sm p-4 mb-4 border border-slate-100">
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-800 mb-2">${data.title}</h2>
+                    <p class="text-slate-600 text-sm leading-relaxed">${data.desc}</p>
+                </div>
+                
+                <!-- タグのリスト (例: miss you) -->
+                <div id="tags-container" class="shrink-0 flex flex-wrap gap-2 mb-4 overflow-y-auto max-h-[120px] pb-1"></div>
+                
+                <!-- タグがクリックされたときに内容を表示する詳細パネル -->
+                <div id="detail-panel" class="flex-1 bg-white rounded-xl shadow-sm border border-slate-200 overflow-y-auto flex flex-col p-5 md:p-8 relative"></div>
+            `;
+
+            // タグの生成
+            const tagsContainer = document.getElementById('tags-container');
+            data.items.forEach((item, index) => {
+                const btn = document.createElement('button');
+                const isActive = currentItemIndex === index;
+                
+                btn.className = `px-4 py-2 rounded-full text-sm font-bold transition-all duration-200 ${
+                    isActive
+                    ? 'bg-indigo-600 text-white shadow-md ring-2 ring-indigo-200 ring-offset-1'
+                    : 'bg-white text-slate-600 border border-slate-300 hover:bg-indigo-50 hover:border-indigo-300 hover:text-indigo-700'
+                }`;
+                btn.textContent = item.en;
+                btn.onclick = () => {
+                    currentItemIndex = index;
+                    renderContent(); // タグの色と下の詳細を更新
+                };
+                tagsContainer.appendChild(btn);
+            });
+
+            // 詳細パネルの生成
+            const detailPanel = document.getElementById('detail-panel');
+            const currentItem = data.items[currentItemIndex];
+            
+            detailPanel.innerHTML = `
+                <div class="flex flex-col md:flex-row md:items-start justify-between mb-6 shrink-0">
+                    <div class="mb-4 md:mb-0">
+                        <h3 class="text-4xl sm:text-5xl font-extrabold text-slate-900 font-serif mb-3 tracking-tight">
+                            ${currentItem.en}
+                        </h3>
+                        <div class="flex flex-wrap gap-2 items-center">
+                            <span class="text-sm font-bold text-slate-600 bg-slate-100 px-3 py-1 rounded-full border border-slate-200">
+                                ${currentItem.ipa}
+                            </span>
+                            <span class="text-sm font-bold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full border border-emerald-200">
+                                ${currentItem.jpHint}
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-2 w-full md:w-auto">
+                        <button id="btn-en" class="flex-1 md:flex-none flex items-center justify-center bg-indigo-50 hover:bg-indigo-100 text-indigo-700 py-3 px-4 rounded-xl text-sm font-bold transition-colors shadow-sm">
+                            ${Icons.playEn} 英語（長短）
+                        </button>
+                        <button id="btn-jp" class="flex-1 md:flex-none flex items-center justify-center bg-rose-50 hover:bg-rose-100 text-rose-600 py-3 px-4 rounded-xl text-sm font-bold transition-colors shadow-sm">
+                            ${Icons.playJp} カタカナ（等間隔）
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="flex-1 flex flex-col justify-center bg-slate-50/50 rounded-xl border border-slate-100 p-6">
+                    <p class="text-slate-700 text-lg sm:text-xl leading-relaxed font-medium">
+                        ${currentItem.desc}
+                    </p>
+                </div>
+            `;
+
+            // ボタンに音声再生イベントをバインド
+            document.getElementById('btn-en').onclick = () => playSpeech(currentItem.en, 'en-US');
+            document.getElementById('btn-jp').onclick = () => playSpeech(currentItem.jp, 'ja-JP');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTabs();
+            renderContent();
+        });
+    </script>
+</body>
+</html>
